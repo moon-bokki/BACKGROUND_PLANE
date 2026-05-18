@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "일본어 단어장",
+  "version": "1.0",
+  "description": "웹페이지에서 일본어 단어를 선택해 단어장에 저장하는 익스텐션",
+  "permissions": ["contextMenus", "storage", "notifications"],
+  "background": { "service_worker": "background.js" }
+}
