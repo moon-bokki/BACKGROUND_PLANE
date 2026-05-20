@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>일본어 단어장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-title">
+      <span class="header-icon">日</span>
+      <span>일본어 단어장</span>
+    </div>
+    <button id="clearAll" class="btn-clear">전체 삭제</button>
+  </header>
+
+  <!-- 최근 번역 -->
+  <section class="section">
+    <h2 class="section-title">최근 번역</h2>
+    <div id="result" class="translation-card empty">
+      <p class="empty-text">텍스트를 선택 후 우클릭 → 일본어 번역</p>
+    </div>
+  </section>
+
+  <!-- 단어장 -->
+  <section class="section">
+    <h2 class="section-title">
+      저장된 단어
+      <span id="wordCount" class="badge">0</span>
+    </h2>
+    <div id="wordbook" class="wordbook">
+      <p class="empty-text">저장된 단어가 없습니다.</p>
+    </div>
+  </section>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

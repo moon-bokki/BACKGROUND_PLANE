@@ -1,8 +1,42 @@
 {
   "manifest_version": 3,
-  "name": "일본어 단어장",
+  "name": "일본어 번역 + 단어장",
   "version": "1.0",
-  "description": "웹페이지에서 일본어 단어를 선택해 단어장에 저장하는 익스텐션",
-  "permissions": ["contextMenus", "storage", "notifications"],
-  "background": { "service_worker": "background.js" }
+  "description": "일본어 텍스트를 선택하면 번역 및 후리가나를 제공하고 단어장에 저장합니다.",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "notifications",
+    "sidePanel",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.mymemory.translated.net/*",
+    "https://labs.goo.ne.jp/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
 }

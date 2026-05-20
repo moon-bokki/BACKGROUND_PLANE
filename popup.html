@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>일본어 번역</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 280px;
+      background: #0f0f1a;
+      color: #e8e8f0;
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 14px;
+    }
+
+    .header {
+      background: #1a1a2e;
+      padding: 14px 16px;
+      border-bottom: 2px solid #e94560;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon {
+      background: #e94560;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .header h1 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .content {
+      padding: 16px;
+    }
+
+    .guide {
+      background: #1a1a2e;
+      border: 1px solid #2a2a40;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .guide-title {
+      font-size: 12px;
+      color: #e94560;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .guide-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .guide-item:last-child { margin-bottom: 0; }
+
+    .step {
+      background: #e94560;
+      color: #fff;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .btn-panel {
+      width: 100%;
+      background: #e94560;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: background 0.2s;
+    }
+
+    .btn-panel:hover { background: #c73652; }
+
+    .latest {
+      margin-top: 12px;
+      background: #1a1a2e;
+      border: 1px solid #2a2a40;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .latest-label {
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .latest-original {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .latest-furigana {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      color: #a8d8ea;
+      margin: 2px 0 6px;
+    }
+
+    .latest-translated {
+      font-size: 13px;
+      color: #aaa;
+      border-top: 1px solid #2a2a40;
+      padding-top: 6px;
+    }
+
+    .empty-msg {
+      color: #555;
+      font-size: 12px;
+      text-align: center;
+      padding: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">日</div>
+    <h1>일본어 번역 + 단어장</h1>
+  </div>
+
+  <div class="content">
+    <!-- 사용 가이드 -->
+    <div class="guide">
+      <div class="guide-title">📖 사용 방법</div>
+      <div class="guide-item">
+        <span class="step">1</span>
+        <span>일본어 텍스트를 드래그하여 선택</span>
+      </div>
+      <div class="guide-item">
+        <span class="step">2</span>
+        <span>우클릭 → <b style="color:#e8e8f0">일본어 번역 + 후리가나</b></span>
+      </div>
+      <div class="guide-item">
+        <span class="step">3</span>
+        <span>사이드 패널에서 번역 결과 확인</span>
+      </div>
+    </div>
+
+    <!-- 사이드패널 열기 -->
+    <button class="btn-panel" id="openPanel">📂 단어장 열기</button>
+
+    <!-- 최근 번역 -->
+    <div class="latest" id="latestSection">
+      <div class="latest-label">최근 번역</div>
+      <div id="latestContent" class="empty-msg">없음</div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
