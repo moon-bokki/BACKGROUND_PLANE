@@ -8,7 +8,7 @@
 }
 
 body {
-  font-family: 'Noto Sans KR', sans-serif;
+  font-family: "Noto Sans KR", sans-serif;
   background: #0f0f1a;
   color: #e8e8f0;
   min-height: 100vh;
@@ -48,7 +48,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 16px;
   font-weight: 700;
 }
@@ -62,7 +62,7 @@ body {
   border-radius: 6px;
   cursor: pointer;
   transition: all 0.2s;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-family: "Noto Sans KR", sans-serif;
 }
 
 .btn-clear:hover {
@@ -116,26 +116,44 @@ body {
 }
 
 .translation-card .original {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 22px;
   font-weight: 600;
   color: #fff;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .translation-card .furigana {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 13px;
   color: #a8d8ea;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+/* 한국어 / 로마자 발음 가로 배치 컨테이너 */
+.translation-card .pron-container {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+.translation-card .korean-pron {
+  font-size: 13px;
+  color: #ffbcbc;
+  font-weight: 600;
+}
+
+.translation-card .romaji-pron {
+  font-size: 12px;
+  color: #ccc;
+  font-style: italic;
 }
 
 .translation-card .translated {
   font-size: 15px;
   color: #e8e8f0;
   line-height: 1.5;
-  padding-top: 10px;
-  border-top: 1px solid #2a2a40;
+  font-weight: 600;
 }
 
 .translation-card label {
@@ -143,6 +161,13 @@ body {
   color: #666;
   display: block;
   margin-bottom: 2px;
+}
+
+/* 뜻 상단 경계선용 라벨 마진 제어 */
+.translation-card label.border-top-label {
+  border-top: 1px solid #2a2a40;
+  padding-top: 10px;
+  margin-top: 4px;
 }
 
 /* ===========================
@@ -181,8 +206,14 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .word-info {
@@ -191,20 +222,40 @@ body {
 }
 
 .word-text {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 16px;
   font-weight: 600;
   color: #fff;
   display: block;
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .word-furigana {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-size: 12px;
   color: #a8d8ea;
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
+}
+
+/* 단어장 내부 한글/로마자 배치 행 */
+.word-pron-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.word-korean-pron {
+  font-size: 11px;
+  color: #ffbcbc;
+  font-weight: 600;
+}
+
+.word-romaji-pron {
+  font-size: 11px;
+  color: #888;
+  font-style: italic;
 }
 
 .word-translated {
@@ -239,7 +290,7 @@ body {
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s;
-  font-family: 'Noto Sans KR', sans-serif;
+  font-family: "Noto Sans KR", sans-serif;
 }
 
 .delete-btn:hover {

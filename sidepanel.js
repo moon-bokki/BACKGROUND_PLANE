@@ -23,6 +23,17 @@ function renderTranslation(data) {
     <div class="original">${data.original}</div>
     <label>후리가나</label>
     <div class="furigana">${data.furigana}</div>
+    <div class="pron-container">
+      <div>
+        <label>한국어 발음</label>
+        <div class="korean-pron">[ ${data.koreanPron || ""} ]</div>
+      </div>
+      <div>
+        <label>로마자 표기</label>
+        <div class="romaji-pron">${data.romaji || ""}</div>
+      </div>
+    </div>
+    <label class="border-top-label">뜻</label>
     <div class="translated">${data.translated}</div>
   `;
 }
@@ -49,14 +60,18 @@ function renderWordbook(words) {
         <div class="word-info">
           <span class="word-text">${item.text}</span>
           <span class="word-furigana">${item.furigana || ""}</span>
-          <span class="word-translated">${item.translated || ""}</span>
+          <div class="word-pron-row">
+            <span class="word-korean-pron">[ ${item.koreanPron || ""} ]</span>
+            <span class="word-romaji-pron">${item.romaji || ""}</span>
+          </div>
+          <span class="word-translated" title="${item.translated || ""}">${item.translated || ""}</span>
         </div>
         <div class="word-meta">
           <span class="word-date">${item.date}</span>
           <button class="delete-btn" data-id="${item.id}">삭제</button>
         </div>
       </div>
-    `
+    `,
     )
     .join("");
 
